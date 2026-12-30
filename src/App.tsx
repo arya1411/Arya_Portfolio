@@ -32,7 +32,7 @@ export default function App() {
     if (opening) return
     const scrollToHash = () => {
       if (!window.location.hash) return
-      document.querySelector(window.location.hash)?.scrollIntoView({ block: 'start' })
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'start' })
     }
     scrollToHash()
     window.addEventListener('hashchange', scrollToHash)
@@ -49,7 +49,7 @@ export default function App() {
         <div className="portfolio-opening__line" aria-hidden="true"><i /></div>
       </div>
       {introPage
-        ? <a href="/#top">Enter portfolio ↗</a>
+        ? <a href="/professional#top">Enter portfolio ↗</a>
         : <button type="button" onClick={() => setOpening(false)}>Skip intro ↗</button>}
     </main>
   )

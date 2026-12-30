@@ -1,0 +1,417 @@
+.creative {
+  --paper: #fdf3d8;
+  --ink: #15121c;
+  --red: #f0412f;
+  --yellow: #ffd21f;
+  --blue: #1f6fe0;
+  --green: #34c585;
+}
+.creative * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.creative {
+  background: var(--paper) radial-gradient(#15121c1c 1.3px, transparent 1.6px) 0
+    0/11px 11px;
+  color: var(--ink);
+  font:
+    700 18px/1.45 'Comic Neue',
+    'Comic Sans MS',
+    cursive;
+}
+.creative h1,
+.creative h2,
+.creative h3,
+.creative .sfx,
+.creative .btn {
+  font-family: Bangers, Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+.creative a {
+  color: inherit;
+}
+.creative .comic-wrap {
+  width: min(1100px, 100% - 32px);
+  margin: auto;
+}
+.creative .page {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  padding: 18px 0;
+}
+.creative .panel {
+  grid-column: span 6;
+  position: relative;
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  background: #fff;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.creative .red {
+  background: var(--red);
+}
+.creative .yellow {
+  background: var(--yellow);
+}
+.creative .blue {
+  background: var(--blue);
+  color: #fff;
+}
+.creative .green {
+  background: var(--green);
+}
+.creative .cap {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  padding: 3px 12px;
+  rotate: -1.5deg;
+  margin-bottom: 16px;
+}
+.creative .cover {
+  min-height: 92vh;
+  display: grid;
+  align-content: center;
+  background: var(--blue);
+  color: #fff;
+}
+.creative .rays {
+  position: absolute;
+  inset: -60%;
+  background: repeating-conic-gradient(
+    #ffffff26 0 6deg,
+    transparent 6deg 15deg
+  );
+}
+.creative .cover > *:not(.rays):not(.sfx) {
+  position: relative;
+}
+.creative h1 {
+  font-size: clamp(72px, 15vw, 190px);
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 8px 8px 0 var(--ink);
+  rotate: -3deg;
+}
+.creative h2 {
+  font-size: clamp(46px, 7vw, 86px);
+}
+.creative h3 {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+.creative .bubble {
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 40px;
+  padding: 18px 24px;
+  max-width: 460px;
+  margin: 30px 0;
+}
+.creative .bubble::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  bottom: -16px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  rotate: 45deg;
+}
+.creative .btn {
+  display: inline-block;
+  font-size: 26px;
+  background: var(--red);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 8px 22px;
+  margin: 6px 10px 0 0;
+  text-decoration: none;
+  transition:
+    translate 0.1s,
+    box-shadow 0.1s;
+}
+.creative .btn:hover,
+.creative .btn:focus-visible {
+  translate: 3px 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.creative .btn.yellow {
+  background: var(--yellow);
+}
+.creative .sfx {
+  position: absolute;
+  font-size: clamp(40px, 7vw, 92px);
+  color: var(--red);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 5px 5px 0 var(--ink);
+  pointer-events: none;
+}
+.creative .pow {
+  right: 6%;
+  top: 12%;
+  rotate: 12deg;
+}
+.creative .zap {
+  right: 14%;
+  bottom: 12%;
+  rotate: -10deg;
+  color: #fff;
+}
+.creative pre {
+  font: 700 14px/2 monospace;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  padding: 14px;
+  margin: 16px 0;
+  white-space: pre-wrap;
+}
+.creative footer {
+  text-align: center;
+  padding: 40px 0;
+}
+@media (max-width: 760px) {
+  .creative .sfx {
+    display: none;
+  }
+  .creative .panel {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creative * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.creative {
+  min-height: 100svh;
+  overflow-x: clip;
+}
+.creative .comic-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 4px solid var(--ink);
+  background: var(--paper);
+  font:
+    400 22px/1 Bangers,
+    Impact,
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.creative .nav-sections {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  gap: 16px;
+}
+.creative .comic-nav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+.creative .comic-nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.creative .comic-nav .brand {
+  font-size: 26px;
+  margin-right: auto;
+}
+.creative .side-switch {
+  padding: 0 12px;
+  background: var(--yellow);
+  border-inline: 3px solid var(--ink);
+}
+.creative .skip {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 20;
+  padding: 12px;
+  background: var(--yellow);
+}
+.creative .skip:focus {
+  top: 4px;
+}
+.creative :focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: -3px;
+}
+.creative [id] {
+  scroll-margin-top: 62px;
+}
+.creative .page {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.creative .panel {
+  grid-column: 1 / -1;
+}
+.creative .half {
+  grid-column: span 6;
+}
+.creative .quarter {
+  grid-column: span 3;
+}
+.creative .panel-title {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+.creative h1,
+.creative h2,
+.creative h3,
+.creative .cap {
+  text-transform: uppercase;
+}
+.creative .cover {
+  min-height: min(92svh, 940px);
+  isolation: isolate;
+}
+.creative .cover .rays {
+  z-index: -1;
+}
+.creative .actions,
+.creative .contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.creative .actions .btn {
+  margin-right: 0;
+}
+.creative .contact {
+  text-align: center;
+  padding: 60px 20px;
+}
+.creative .contact .actions,
+.creative .contact-details {
+  justify-content: center;
+}
+.creative .contact p,
+.creative .contact-details {
+  margin-block: 18px;
+}
+.creative .contact-details a {
+  padding-block: 10px;
+}
+.creative .story,
+.creative .missing {
+  max-width: 760px;
+}
+.creative .story h1,
+.creative .missing h1 {
+  font-size: clamp(60px, 12vw, 104px);
+  margin-bottom: 16px;
+}
+.creative .story h2 {
+  font-size: clamp(38px, 8vw, 60px);
+  margin-bottom: 12px;
+}
+.creative .story .list {
+  padding-left: 24px;
+}
+.creative .story .flow {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.creative .story .flow li {
+  border: 3px solid var(--ink);
+  padding: 10px 14px;
+  background: var(--paper);
+}
+.creative .story .flow li.wip {
+  border-style: dashed;
+  background: var(--yellow);
+}
+.creative .story .flow small {
+  display: block;
+}
+
+@media (max-width: 1000px) {
+  .creative .quarter {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 760px) {
+  .creative .half,
+  .creative .quarter {
+    grid-column: 1 / -1;
+  }
+  .creative .comic-nav {
+    padding-inline: 8px;
+    gap: 8px;
+  }
+  .creative .cover {
+    min-height: min(82svh, 740px);
+  }
+  .creative .cover h1 {
+    text-shadow: 5px 5px var(--ink);
+    -webkit-text-stroke-width: 2px;
+  }
+  .creative .btn {
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creative .cover .rays {
+    animation: comic-turn 60s linear infinite;
+  }
+  @keyframes comic-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  @supports (animation-timeline: view()) {
+    .creative .cover {
+      view-timeline-name: --comic-cover;
+    }
+    .creative .cover .pow {
+      --cover-drift: 0 -160px;
+    }
+    .creative .cover .zap {
+      --cover-drift: 0 -280px;
+    }
+    .creative .cover h1 {
+      --cover-drift: 60px 0;
+    }
+    .creative .cover :is(.pow, .zap, h1) {
+      animation: comic-cover-drift linear both;
+      animation-timeline: --comic-cover;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes comic-cover-drift {
+      to {
+        translate: var(--cover-drift);
+      }
+    }
+  }
+}

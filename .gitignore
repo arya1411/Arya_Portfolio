@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Local design references and screenshots
+/Creative/
+/DESIGN.md
+/portfolio-comic.html
+/image.png
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -10,6 +10,8 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/comic-neue": "^6.0.0",
     "@gsap/react": "latest",
     "gsap": "latest",
     "lenis": "^1.3.26",
