@@ -140,13 +140,19 @@
   margin: 6px 10px 0 0;
   text-decoration: none;
   transition:
-    translate 0.1s,
-    box-shadow 0.1s;
+    translate 180ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
 }
-.creative .btn:hover,
-.creative .btn:focus-visible {
+.creative .btn:active {
   translate: 3px 3px;
   box-shadow: 2px 2px 0 var(--ink);
+  transition-duration: 90ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .creative .btn:hover:not(:active) {
+    translate: 2px 2px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
 }
 .creative .btn.yellow {
   background: var(--yellow);
@@ -379,39 +385,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html:has(.creative) {
+    scroll-behavior: smooth;
+  }
+
   .creative .cover .rays {
     animation: comic-turn 60s linear infinite;
   }
   @keyframes comic-turn {
     to {
       rotate: 1turn;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
-  @supports (animation-timeline: view()) {
-    .creative .cover {
-      view-timeline-name: --comic-cover;
-    }
-    .creative .cover .pow {
-      --cover-drift: 0 -160px;
-    }
-    .creative .cover .zap {
-      --cover-drift: 0 -280px;
-    }
-    .creative .cover h1 {
-      --cover-drift: 60px 0;
-    }
-    .creative .cover :is(.pow, .zap, h1) {
-      animation: comic-cover-drift linear both;
-      animation-timeline: --comic-cover;
-      animation-range: exit 0% exit 100%;
-    }
-    @keyframes comic-cover-drift {
-      to {
-        translate: var(--cover-drift);
-      }
     }
   }
 }

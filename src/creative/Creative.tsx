@@ -1,7 +1,10 @@
 ﻿import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
 import { Home } from './Home'
 import { Story } from './Story'
-import gsap from 'gsap'
+
+gsap.registerPlugin(useGSAP)
 
 const sections = [
   'home',
@@ -84,65 +87,58 @@ export function Creative() {
     const hash = location.hash
     if (!hash) return
     const target = document.getElementById(hash.slice(1))
-    target?.scrollIntoView()
+    if (!target) return
+    target.scrollIntoView({ behavior: 'instant' })
+    const initialScroll = window.scrollY
     let active = true
     void document.fonts.ready.then(() => {
-      if (active && location.hash === hash) target?.scrollIntoView()
+      if (active && location.hash === hash && window.scrollY === initialScroll) {
+        target.scrollIntoView({ behavior: 'instant' })
+      }
     })
     return () => {
       active = false
     }
   }, [])
 
+  useGSAP(() => {
+    if (!home || location.hash) return
+    const media = gsap.matchMedia()
+    let coverPlayed = false
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      if (coverPlayed || location.hash || window.scrollY > 0) return
+      coverPlayed = true
+      gsap
+        .timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } })
+        .from('.cover h1', { y: 18, scale: 0.96, opacity: 0.55, duration: 0.58 })
+        .from('.cover .bubble', { y: 12, opacity: 0.6, duration: 0.48 }, 0.12)
+        .from('.cover .sfx', { scale: 0.88, opacity: 0.35, duration: 0.44, stagger: 0.07 }, 0.22)
+    })
+    return () => media.revert()
+  }, { scope })
+
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-    const panels = [
-      ...(scope.current?.querySelectorAll('.page:not(#home) .panel') ?? []),
-    ]
-    const directions = new Map(
-      panels.map((panel, index) => [panel, index % 2 ? 1 : -1]),
-    )
-    const media = gsap.matchMedia(scope.current!)
-    if (home && !location.hash) {
-      media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap
-          .timeline()
-          .from('.cover h1', {
-            scale: 3,
-            opacity: 0,
-            duration: 0.6,
-            ease: 'back.out(1.7)',
-          })
-          .from(
-            '.cover .bubble',
-            { scale: 0, duration: 0.5, ease: 'back.out(2.5)' },
-            0.5,
-          )
-          .from('.sfx', { scale: 0, stagger: 0.25, ease: 'back.out(3)' }, 0.8)
-      })
-    }
+    const panels = scope.current?.querySelectorAll('.page:not(#home) .panel')
+    const seen = new WeakSet<Element>()
     const animations = new Set<Animation>()
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const { target, isIntersecting } of entries) {
+        for (const { target, isIntersecting, boundingClientRect } of entries) {
+          const firstObservation = !seen.has(target)
+          seen.add(target)
           if (!isIntersecting) continue
           observer.unobserve(target)
           if (!motion.matches) continue
-          const direction = directions.get(target) ?? 1
+          // Leave panels already visible on arrival in their final state.
+          if (firstObservation && boundingClientRect.top < window.innerHeight) continue
+
           const animation = target.animate(
             [
-              {
-                transform:
-                  'translateX(' +
-                  direction * 90 +
-                  'px) rotate(' +
-                  direction * 4 +
-                  'deg)',
-                opacity: 0,
-              },
+              { transform: 'translateY(18px)', opacity: 0.72 },
               { transform: 'none', opacity: 1 },
             ],
-            { duration: 550, easing: 'cubic-bezier(.2,.8,.35,1.18)' },
+            { duration: 450, easing: 'cubic-bezier(.22, 1, .36, 1)' },
           )
           animations.add(animation)
           const forget = () => animations.delete(animation)
@@ -150,20 +146,19 @@ export function Creative() {
           animation.oncancel = forget
         }
       },
-      { rootMargin: '0px 0px -10% 0px' },
+      { rootMargin: '0px 0px 16px 0px' },
     )
 
     const cancelAnimations = () =>
       animations.forEach((animation) => animation.cancel())
-    panels.forEach((panel) => observer.observe(panel))
+    panels?.forEach((panel) => observer.observe(panel))
     motion.addEventListener('change', cancelAnimations)
     return () => {
-      media.revert()
       observer.disconnect()
       cancelAnimations()
       motion.removeEventListener('change', cancelAnimations)
     }
-  }, [home])
+  }, [])
 
   return (
     <div className="creative" ref={scope}>
